@@ -1,0 +1,56 @@
+Лабораторная работа 1. Результаты запросов
+Выполнено в SWI-Prolog 9.3.31.
+
+Задание 1.
+
+Ровер рыжая?
+?- animal_color(1, rover, red)
+true
+
+Клички всех собак
+?- findall(Dog, animal(1, Dog, dog), Dogs)
+Dogs = [flash,rover]
+
+Владельцы чего-либо
+?- setof(Owner, Animal^ownership_candidate(Owner, Animal), Owners)
+Owners = [keith,tom]
+
+Владельцы животных небелого цвета
+?- setof(Owner, possible_owner_with_nonwhite_animal(Owner), PossibleOwners)
+PossibleOwners = [keith,tom]
+
+Задание 2.
+
+Какие животные не имеют хозяев?
+?- findall(Animal, unowned_animal(Animal), Animals)
+Animals = [spot]
+
+Все собаки и их цвета
+?- findall(Dog-Color, (animal(2, Dog, dog), animal_color(2, Dog, Color)), Dogs)
+Dogs = [flash-spotted,rover-red,spot-white]
+
+Все животные Тома
+?- findall(Animal, owner(tom, Animal), Animals)
+Animals = [butsy,corny]
+
+Все собаки Кейта
+?- findall(Dog, owner(keith, Dog), Dogs)
+Dogs = [flash,rover]
+
+Задание 3. Семейные отношения
+
+Все сыновья Анны
+?- findall(Son, son(Son, anna), Sons)
+Sons = [pavel,oleg]
+
+Все дети Ивана и Анны
+?- findall(Child, (father(ivan, Child), mother(anna, Child)), Children)
+Children = [pavel,oleg,elena]
+
+Родители Елены
+?- findall(Parent, parent(Parent, elena), Parents)
+Parents = [ivan,anna]
+
+Является ли Елена женщиной?
+?- woman(elena)
+true
