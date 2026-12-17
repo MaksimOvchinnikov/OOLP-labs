@@ -1,0 +1,88 @@
+Лабораторная работа 3. Logtalk, упражнения 1–12.
+
+Задание 1
+?- first::cat(butsy), first::dog(flash).
+true.
+
+Задание 2
+?- findall(X, second::animal(X), Animals).
+Animals = [flash,butsy].
+
+Задание 3
+?- catch(third::cat(butsy), error(permission_error(access, protected_predicate, _), _), Status = protected).
+Status = protected.
+
+Задание 4
+?- findall(X, fourth::animal(X), Animals).
+Animals = [flash,butsy].
+
+Задание 5
+?- findall(X, fifth::animal(X), Animals), findall(X, fifth::pet(X), Pets).
+Animals = [flash,butsy,star,iron],
+Pets = [flash,butsy].
+
+Задание 6
+?- findall(Owner-Animal, sixth::owner(Owner, Animal), Owners).
+Owners = [kate-flash,kate-butsy,bob-star].
+
+Задание 7
+?- table_animal_printer::print(sixth).
+kate:flash
+kate:butsy
+bob:star
+true.
+
+Задание 8
+?- dog_object::say_something, cat_object::say_something.
+wow!!!
+meow!!!
+true.
+
+?- catch(dog_object::say(_), error(permission_error(access, protected_predicate, _), _), Status = protected).
+Status = protected.
+
+Задание 9
+?- taylor::exp(1, 0, R0), taylor::exp(1, 3, R3).
+R0 = 1.0,
+R3 = 2.6666666666666665.
+
+?- taylor<<fact(10, Factorial), taylor<<sqr(-3, Square).
+Factorial = 3628800,
+Square = 9.
+
+Задание 10
+?- evaluator::eval(and(or(t,f),not(and(t,t))), Value).
+Value = f.
+
+?- evaluator::eval(or(f,not(f)), Value).
+Value = t.
+
+Задание 11
+?- door_lock::check(password), my_door_lock::check(password), my_door_lock::check('42'), my_door_lock::check(award_ed).
+true.
+
+?- door_lock::check(award_ed).
+false.
+
+?- my_door_lock::check(unknown).
+false.
+
+?- catch(my_door_lock::password(_), error(permission_error(access, protected_predicate, _), _), Status = protected).
+Status = protected.
+
+Задание 12
+
+?- animal_factory::create_cat(butsy).
+true.
+
+?- animal_factory::create_dog(flash).
+true.
+
+?- butsy::kind(Cat), flash::kind(Dog).
+Cat = cat,
+Dog = dog.
+
+?- animal_factory::list_animals.
+cat:butsy
+dog:flash
+true.
